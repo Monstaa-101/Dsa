@@ -11,33 +11,37 @@
 class Solution {
 public:
     ListNode* reverseBetween(ListNode* head, int left, int right) {
-        if(head == NULL || right == left) return head;
-        
+
+        if(head == NULL || left == right || head->next == NULL) return head;
+       
+
         ListNode *p = head;
-        ListNode *before = NULL;
-        for(int i = 1; i < left; i++) { 
-            before = p; 
+        ListNode *leftptr = NULL;
+        ListNode *leftside = NULL;
+        int posi = 1;
+        while(posi < left){
+            leftptr = p;
             p = p->next;
+            posi++;
         }
-        
-        ListNode *subListTail = p; 
-        
-        ListNode *q = NULL, *r = NULL;
-        for(int i = left; i <= right; i++){
+        leftside = p;
+ 
+        ListNode *q = NULL, *r = NULL;    
+
+        while(posi <= right){
             r = q;
             q = p;
             p = p->next;
             q->next = r;
+            posi++;
         }
-        ListNode *after = p;
 
-        if (before != NULL) {
-            before->next = q;
-        } else {
+        if(leftptr != NULL){
+            leftptr->next = q;
+        }else{
             head = q;
         }
-
-        subListTail->next = after;
+        leftside->next = p;
     
         return head; 
     }
