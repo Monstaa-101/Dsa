@@ -13,12 +13,21 @@ public:
         // return maxSum;
 
         // O(N) kadanes algo
-        int maxSum = INT_MIN;
-        int currSum = 0;
-        for(int i=0; i<nums.size(); i++){
-            currSum += nums[i];
+        // int maxSum = INT_MIN;
+        // int currSum = 0;
+        // for(int i=0; i<nums.size(); i++){
+        //     currSum += nums[i];
+        //     maxSum = max(maxSum, currSum);
+        //     if(currSum < 0) currSum = 0;
+        // }
+        // return maxSum;
+    
+        // also kadaens algo:
+        int maxSum = nums[0];
+        int currSum = nums[0];
+        for(int i=1; i<nums.size(); i++){
+            currSum = max(nums[i], currSum + nums[i]);
             maxSum = max(maxSum, currSum);
-            if(currSum < 0) currSum = 0;
         }
         return maxSum;
     }
