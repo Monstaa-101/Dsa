@@ -60,24 +60,75 @@ public:
     //     }
     // }
 
-    unordered_map<int,int> mp;
-    for(int i=0; i<nums.size(); i++){
-        mp[nums[i]]++;
+// using unordered map with O(N log N):
+    // unordered_map<int,int> mp;
+    // for(int i=0; i<nums.size(); i++){
+    //     mp[nums[i]]++;
+    // }
+    // vector<pair<int,int>> arr;
+    // for(auto i: mp){
+    //     arr.push_back({i.first, i.second});
+    // }
+    // //using lambda func to sort arr.second ele in descending order.
+    // sort(arr.begin(), arr.end(), [](const auto &a, const auto &b){
+    //     return a.second > b.second;
+    // });
+
+    // vector<int> res;
+    // for(int i=0; i<k; i++){
+    //     res.push_back(arr[i].first);
+    // }
+    // return res;
+    
+    
+    // using priority queue(Min Heap) -> O(N.logK)
+    // unordered_map<int,int> mp;
+    // for(int  i=0; i< nums.size(); i++){
+    //     mp[nums[i]]++;
+    // }
+
+    // priority_queue<pair<int,int>, vector<pair<int,int>>, greater<pair<int,int>> > pq;
+
+    // for(auto i: mp){
+    //     pq.push({i.second, i.first});
+    //     if(pq.size() > k){
+    //         pq.pop();
+    //     }
+    // }
+
+    // vector<int> ans;
+    // while(!pq.empty()){
+    //     ans.push_back(pq.top().second);
+    //     pq.pop();
+    // }
+    // return ans;
+
+
+    // Bucket sort -> most efficient O(N) use index as freq of the 2D vector.
+    unordered_map<int, int> mp;
+    for(auto num: nums){
+        mp[num]++;
     }
-    vector<pair<int,int>> arr;
-    for(auto i: mp){
-        arr.push_back({i.first, i.second});
+    int n = nums.size();
+    vector<vector<int>> bucket(n+1);
+    for(auto &i : mp){
+        int freq = i.second;
+        int ele = i.first;
+        bucket[freq].push_back(ele); 
     }
-    //using lambda func to sort arr.second ele in descending order.
-    sort(arr.begin(), arr.end(), [](const auto &a, const auto &b){
-        return a.second > b.second;
-    });
 
     vector<int> res;
-    for(int i=0; i<k; i++){
-        res.push_back(arr[i].first);
+    // here i is the index(or freq) we have used for bucket vector.
+    for(int i=n; i>=1; i--){ // taking the k top freq elements from bucket to new vector res.
+        for(auto j : bucket[i]){
+            res.push_back(j);
+            if(res.size() == k){
+                return res;
+            }
+        }
     }
+
     return res;
     }
-    
+
 };
